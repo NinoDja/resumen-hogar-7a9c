@@ -617,6 +617,7 @@
 (function () {
   let slidesCount = 1;
   let currentIdx = 0;
+  let tabLabels = ["🌸 Inicio"];
 
   const track = document.getElementById("track");
   const tabsRow = document.getElementById("tabsRow");
@@ -654,13 +655,15 @@
 
     prevBtn.disabled = idx === 0;
     if (idx === 0) {
-      nextBtn.textContent = "Ver mes por mes 🌸";
+      nextBtn.textContent = slidesCount > 1 ? "Ver resumen total 👑" : "Inicio";
     } else if (idx === slidesCount - 1) {
       nextBtn.textContent = "Volver al inicio ↺";
-    } else if (idx === slidesCount - 2) {
-      nextBtn.textContent = "Ver el total final ✨";
+    } else if (idx === 1 && tabLabels[2]) {
+      nextBtn.textContent = `Ver ${tabLabels[2]} 🌸`;
+    } else if (tabLabels[idx + 1]) {
+      nextBtn.textContent = `Ver ${tabLabels[idx + 1]} →`;
     } else {
-      nextBtn.textContent = "Siguiente mes →";
+      nextBtn.textContent = "Siguiente →";
     }
 
     if (track.children[idx]) {
@@ -717,12 +720,13 @@
 
   function render(data) {
     const months = data.months || [];
+    const monthsDesc = [...months].reverse();
     const firstLabel = months.length ? months[0].label : "";
     const lastLabel = months.length ? months[months.length - 1].label : "";
     const rangeLabel = firstLabel === lastLabel ? firstLabel : `${firstLabel} – ${lastLabel}`;
 
     const slidesHtml = [];
-    const tabLabels = ["🌸 Inicio"];
+    tabLabels = ["🌸 Inicio", "👑 Total"];
 
     // 1. INTRO SLIDE
     slidesHtml.push(`
@@ -773,48 +777,14 @@
         </div>
 
         <div class="note-box">
-          🌿 Desliza o toca el botón rosado para ver mes por mes
+          🌿 Desliza o toca el botón rosado para ver el resumen y cada mes
         </div>
       </section>
     `);
 
-    // 2. MONTH SLIDES
-    months.forEach((m) => {
-      tabLabels.push(m.short);
-      const txHtml = m.items.map((it) => `
-        <div class="tx-card">
-          <div class="tx-ico ${it.group}">${it.icon}</div>
-          <div class="tx-mid">
-            <div class="tx-date">${it.date_es}</div>
-            <div class="tx-title">${it.title}</div>
-            <span class="tx-chan">${it.channel}</span>
-          </div>
-          <div class="tx-amt">${fmt(it.amount)}</div>
-        </div>
-      `).join("");
-
-      slidesHtml.push(`
-        <section class="slide">
-          <div class="month-hero">
-            <div class="month-hero-left">
-              <div class="mh-eyebrow">🌸 Envíos de este mes</div>
-              <h2>${m.label}</h2>
-              <div class="mh-meta">🌿 ${m.count} ${m.count === 1 ? "envío recibido" : "envíos recibidos"}</div>
-            </div>
-            <div class="month-hero-right">
-              <div class="mh-total">${fmt(m.total)}</div>
-              <div class="mh-usd">dólares</div>
-            </div>
-          </div>
-          <div class="tx-list">${txHtml}</div>
-        </section>
-      `);
-    });
-
-    // 3. FINAL SUMMARY SLIDE
-    tabLabels.push("👑 Total");
-    const maxMonth = Math.max(...months.map(m => m.total), 1);
-    const barsHtml = months.map((m) => {
+    // 2. RECAP / TOTAL SUMMARY SLIDE (SECOND PAGE)
+    const maxMonth = Math.max(...monthsDesc.map(m => m.total), 1);
+    const barsHtml = monthsDesc.map((m) => {
       const pctCasa = (m.casa / maxMonth) * 100;
       const pctExtra = (m.extras / maxMonth) * 100;
       return `
@@ -846,7 +816,7 @@
         </div>
 
         <div class="bar-panel">
-          <h3>Cada mes junto</h3>
+          <h3>Del mes más reciente al primero</h3>
           ${barsHtml}
           ${waveDividerSvg}
           <div class="legend">
@@ -860,6 +830,39 @@
         </div>
       </section>
     `);
+
+    // 3. MONTH SLIDES (MOST RECENT FIRST -> OLDEST LAST)
+    monthsDesc.forEach((m) => {
+      tabLabels.push(m.short);
+      const txHtml = [...m.items].reverse().map((it) => `
+        <div class="tx-card">
+          <div class="tx-ico ${it.group}">${it.icon}</div>
+          <div class="tx-mid">
+            <div class="tx-date">${it.date_es}</div>
+            <div class="tx-title">${it.title}</div>
+            <span class="tx-chan">${it.channel}</span>
+          </div>
+          <div class="tx-amt">${fmt(it.amount)}</div>
+        </div>
+      `).join("");
+
+      slidesHtml.push(`
+        <section class="slide">
+          <div class="month-hero">
+            <div class="month-hero-left">
+              <div class="mh-eyebrow">🌸 Envíos de este mes</div>
+              <h2>${m.label}</h2>
+              <div class="mh-meta">🌿 ${m.count} ${m.count === 1 ? "envío recibido" : "envíos recibidos"}</div>
+            </div>
+            <div class="month-hero-right">
+              <div class="mh-total">${fmt(m.total)}</div>
+              <div class="mh-usd">dólares</div>
+            </div>
+          </div>
+          <div class="tx-list">${txHtml}</div>
+        </section>
+      `);
+    });
 
     track.innerHTML = slidesHtml.join("");
     slidesCount = slidesHtml.length;
