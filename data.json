@@ -1,0 +1,177 @@
+{
+  "updated_iso": "2026-11-29 18:09",
+  "updated_es": "29 de noviembre de 2026",
+  "total_all": 920.0,
+  "total_casa": 650.0,
+  "total_extras": 270.0,
+  "total_count": 12,
+  "num_months": 3,
+  "avg_month": 306.67,
+  "months": [
+    {
+      "month": "2026-09",
+      "label": "Septiembre 2026",
+      "short": "Sep",
+      "total": 360.0,
+      "casa": 240.0,
+      "extras": 120.0,
+      "count": 4,
+      "items": [
+        {
+          "date": "2026-09-09",
+          "date_es": "9 de septiembre",
+          "month": "2026-09",
+          "group": "casa",
+          "group_label": "Para ti y nuestra hija",
+          "icon": "🏠",
+          "title": "Para ti y nuestra hija (casa y comida)",
+          "channel": "Por Western Union",
+          "amount": 100.0
+        },
+        {
+          "date": "2026-09-14",
+          "date_es": "14 de septiembre",
+          "month": "2026-09",
+          "group": "casa",
+          "group_label": "Para ti y nuestra hija",
+          "icon": "🏠",
+          "title": "Para ti y nuestra hija (casa y comida)",
+          "channel": "Por Western Union",
+          "amount": 40.0
+        },
+        {
+          "date": "2026-09-14",
+          "date_es": "14 de septiembre",
+          "month": "2026-09",
+          "group": "extras",
+          "group_label": "Finca y ayudas",
+          "icon": "💧",
+          "title": "Para arreglar las bombas de agua de la finca",
+          "channel": "Por Western Union",
+          "amount": 120.0
+        },
+        {
+          "date": "2026-09-18",
+          "date_es": "18 de septiembre",
+          "month": "2026-09",
+          "group": "casa",
+          "group_label": "Para ti y nuestra hija",
+          "icon": "🏠",
+          "title": "Para ti y nuestra hija (casa y comida)",
+          "channel": "Por Western Union",
+          "amount": 100.0
+        }
+      ]
+    },
+    {
+      "month": "2026-10",
+      "label": "Octubre 2026",
+      "short": "Oct",
+      "total": 350.0,
+      "casa": 290.0,
+      "extras": 60.0,
+      "count": 4,
+      "items": [
+        {
+          "date": "2026-10-02",
+          "date_es": "2 de octubre",
+          "month": "2026-10",
+          "group": "casa",
+          "group_label": "Para ti y nuestra hija",
+          "icon": "🏠",
+          "title": "Para ti y nuestra hija (casa y comida)",
+          "channel": "Por Western Union",
+          "amount": 100.0
+        },
+        {
+          "date": "2026-10-16",
+          "date_es": "16 de octubre",
+          "month": "2026-10",
+          "group": "casa",
+          "group_label": "Para ti y nuestra hija",
+          "icon": "🏠",
+          "title": "Para ti y nuestra hija (casa y comida)",
+          "channel": "A tu Banco Guayaquil",
+          "amount": 70.0
+        },
+        {
+          "date": "2026-10-16",
+          "date_es": "16 de octubre",
+          "month": "2026-10",
+          "group": "extras",
+          "group_label": "Finca y ayudas",
+          "icon": "🌱",
+          "title": "Para arreglar la guadaña",
+          "channel": "A tu Banco Guayaquil",
+          "amount": 60.0
+        },
+        {
+          "date": "2026-10-26",
+          "date_es": "26 de octubre",
+          "month": "2026-10",
+          "group": "casa",
+          "group_label": "Para ti y nuestra hija",
+          "icon": "🏠",
+          "title": "Para ti y nuestra hija (casa y comida)",
+          "channel": "A tu Banco Guayaquil",
+          "amount": 120.0
+        }
+      ]
+    },
+    {
+      "month": "2026-11",
+      "label": "Noviembre 2026",
+      "short": "Nov",
+      "total": 210.0,
+      "casa": 120.0,
+      "extras": 90.0,
+      "count": 4,
+      "items": [
+        {
+          "date": "2026-11-03",
+          "date_es": "3 de noviembre",
+          "month": "2026-11",
+          "group": "casa",
+          "group_label": "Para ti y nuestra hija",
+          "icon": "🏠",
+          "title": "Para ti y nuestra hija (casa y comida)",
+          "channel": "A tu Banco Guayaquil",
+          "amount": 20.0
+        },
+        {
+          "date": "2026-11-11",
+          "date_es": "11 de noviembre",
+          "month": "2026-11",
+          "group": "extras",
+          "group_label": "Finca y ayudas",
+          "icon": "👨‍🦳",
+          "title": "Ayuda para tu papá",
+          "channel": "A tu Banco Guayaquil",
+          "amount": 40.0
+        },
+        {
+          "date": "2026-11-19",
+          "date_es": "19 de noviembre",
+          "month": "2026-11",
+          "group": "casa",
+          "group_label": "Para ti y nuestra hija",
+          "icon": "🏠",
+          "title": "Para ti y nuestra hija (casa y comida)",
+          "channel": "A tu Banco Guayaquil",
+          "amount": 100.0
+        },
+        {
+          "date": "2026-11-19",
+          "date_es": "19 de noviembre",
+          "month": "2026-11",
+          "group": "extras",
+          "group_label": "Finca y ayudas",
+          "icon": "📶",
+          "title": "Para poner el internet en la finca",
+          "channel": "A tu Banco Guayaquil",
+          "amount": 50.0
+        }
+      ]
+    }
+  ]
+}
