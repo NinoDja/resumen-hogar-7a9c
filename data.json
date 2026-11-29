@@ -1,12 +1,12 @@
 {
-  "updated_iso": "2026-11-29 18:33",
+  "updated_iso": "2026-11-29 18:51",
   "updated_es": "29 de noviembre de 2026",
-  "total_all": 920.0,
-  "total_casa": 550.0,
+  "total_all": 1020.0,
+  "total_casa": 650.0,
   "total_extras": 370.0,
-  "total_count": 12,
+  "total_count": 13,
   "num_months": 3,
-  "avg_month": 306.67,
+  "avg_month": 340.0,
   "months": [
     {
       "month": "2026-09",
@@ -122,10 +122,10 @@
       "month": "2026-11",
       "label": "Noviembre 2026",
       "short": "Nov",
-      "total": 210.0,
-      "casa": 120.0,
+      "total": 310.0,
+      "casa": 220.0,
       "extras": 90.0,
-      "count": 4,
+      "count": 5,
       "items": [
         {
           "date": "2026-11-03",
@@ -170,6 +170,17 @@
           "title": "Para poner el internet en la casa",
           "channel": "A tu Banco Guayaquil",
           "amount": 50.0
+        },
+        {
+          "date": "2026-11-29",
+          "date_es": "29 de noviembre",
+          "month": "2026-11",
+          "group": "casa",
+          "group_label": "Para ti y nuestra hija",
+          "icon": "💖",
+          "title": "Para ti, nuestra hija y la casa",
+          "channel": "A tu Banco Guayaquil",
+          "amount": 100.0
         }
       ]
     }
