@@ -217,6 +217,7 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    gap: 10px;
     margin: 4px auto 14px;
     padding: 6px 0;
   }
@@ -225,10 +226,10 @@
     border-radius: 50%;
     pointer-events: none;
   }
-  .orb-1 { width: 42px; height: 42px; background: #FCE7F3; left: 18px; top: 14px; opacity: 0.85; }
-  .orb-2 { width: 28px; height: 28px; background: #DCFCE7; right: 26px; top: 20px; opacity: 0.9; }
-  .orb-3 { width: 34px; height: 34px; background: #FEF3C7; right: 18px; bottom: 16px; opacity: 0.9; }
-  .orb-4 { width: 22px; height: 22px; background: #FBCFE8; left: 32px; bottom: 22px; opacity: 0.85; }
+  .orb-1 { width: 34px; height: 34px; background: #FCE7F3; left: 4px; top: 8px; opacity: 0.85; }
+  .orb-2 { width: 24px; height: 24px; background: #DCFCE7; right: 12px; top: 6px; opacity: 0.9; }
+  .orb-3 { width: 28px; height: 28px; background: #FEF3C7; right: 4px; bottom: 8px; opacity: 0.9; }
+  .orb-4 { width: 20px; height: 20px; background: #EDE9FE; left: 16px; bottom: 10px; opacity: 0.9; }
   .big-circle {
     width: 196px;
     height: 196px;
@@ -244,6 +245,50 @@
     padding: 14px;
     position: relative;
     z-index: 1;
+  }
+  .big-circle.compact {
+    width: 170px;
+    height: 170px;
+    padding: 12px;
+  }
+  .avg-bubble {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #F5F3FF 60%, #EDE9FE 100%);
+    border: 2.5px solid #C4B5FD;
+    box-shadow: 0 0 0 7px rgba(237, 233, 254, 0.55), 0 14px 30px rgba(109, 40, 217, 0.12);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 11px;
+    position: relative;
+    z-index: 1;
+    margin-top: 18px;
+    flex-shrink: 0;
+  }
+  .avg-bubble-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    color: #5B21B6;
+    margin-bottom: 2px;
+  }
+  .avg-bubble-val {
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 29px;
+    font-weight: 700;
+    color: #6D28D9;
+    line-height: 1.05;
+    font-variant-numeric: tabular-nums;
+  }
+  .avg-bubble-sub {
+    font-size: 11px;
+    font-weight: 700;
+    color: #6B5B85;
+    margin-top: 4px;
+    line-height: 1.22;
   }
   .big-money-label {
     font-size: 12px;
@@ -695,10 +740,15 @@
           <div class="orb-deco orb-2"></div>
           <div class="orb-deco orb-3"></div>
           <div class="orb-deco orb-4"></div>
-          <div class="big-circle">
+          <div class="big-circle compact">
             <div class="big-money-label">Total enviado</div>
-            <div class="big-money-val">${fmt(data.total_all)}</div>
-            <div class="big-money-sub">${data.total_count} envíos · ${rangeLabel}</div>
+            <div class="big-money-val" style="font-size:38px;">${fmt(data.total_all)}</div>
+            <div class="big-money-sub">${data.total_count} envíos · ${months.length ? months[0].short : ""}–${months.length ? months[months.length - 1].short : ""}</div>
+          </div>
+          <div class="avg-bubble">
+            <div class="avg-bubble-label">💜 Promedio al mes</div>
+            <div class="avg-bubble-val">${fmt(data.avg_month)}</div>
+            <div class="avg-bubble-sub">para ti, nuestra hija y la casa</div>
           </div>
         </div>
 
