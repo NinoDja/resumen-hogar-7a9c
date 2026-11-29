@@ -72,13 +72,15 @@
     background: radial-gradient(circle, rgba(74, 222, 128, 0.13) 0%, transparent 70%);
     pointer-events: none;
   }
-  /* Top Nav Tabs */
+  /* Top Nav Tabs — soft curved bottom edge */
   .topbar {
-    padding: 12px 14px 10px;
-    background: rgba(255, 255, 255, 0.86);
+    padding: 11px 14px 10px;
+    background: rgba(255, 255, 255, 0.90);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-bottom: 1px solid rgba(251, 207, 232, 0.65);
+    border-bottom: 1.5px solid rgba(251, 207, 232, 0.6);
+    border-radius: 0 0 28px 28px;
+    box-shadow: 0 6px 20px rgba(236, 72, 153, 0.05);
     flex-shrink: 0;
     z-index: 2;
   }
@@ -153,85 +155,118 @@
     padding: 14px 15px 20px;
     -webkit-overflow-scrolling: touch;
   }
-  /* Princess Nature Hero */
+  /* Princess Nature Hero — wavy organic cloud */
   .hero {
     position: relative;
     overflow: hidden;
     background: linear-gradient(145deg, #FFF0F6 0%, #FCE7F3 52%, #FEF3C7 100%);
     border: 1.5px solid #FBCFE8;
     color: var(--ink);
-    border-radius: 28px;
-    padding: 20px 20px 18px;
+    border-radius: 36px 42px 34px 44px;
+    padding: 18px 20px 26px;
     box-shadow: var(--shadow-soft);
     margin-bottom: 14px;
+  }
+  .hero-wave {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 100%;
+    height: 22px;
+    pointer-events: none;
   }
   .hero-flora {
     position: absolute;
     right: -6px;
     top: -6px;
-    width: 108px;
-    height: 108px;
-    opacity: 0.45;
+    width: 112px;
+    height: 112px;
+    opacity: 0.55;
     pointer-events: none;
   }
   .hero-tag {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.90);
     color: var(--rose-deep);
     border: 1px solid #FBCFE8;
     font-size: 12px;
     font-weight: 700;
-    padding: 5px 12px;
+    padding: 5px 13px;
     border-radius: 999px;
-    margin-bottom: 10px;
+    margin-bottom: 9px;
   }
   .hero h1 {
     font-family: "Fraunces", Georgia, serif;
-    font-size: 27px;
+    font-size: 26px;
     font-weight: 700;
     color: #831843;
     line-height: 1.15;
-    margin-bottom: 8px;
+    margin-bottom: 7px;
   }
   .hero p {
-    font-size: 15px;
+    font-size: 14.5px;
     font-weight: 600;
     color: #5C3D4E;
-    line-height: 1.48;
+    line-height: 1.45;
   }
-  /* Cloud Money Pill */
-  .big-money-box {
-    background: var(--card);
-    border: 2px solid #FBCFE8;
-    border-radius: 28px;
-    padding: 18px 18px 16px;
-    text-align: center;
-    box-shadow: var(--shadow-soft);
-    margin-bottom: 14px;
+  /* Circular Cloud Medallion for Grand Total */
+  .circle-stage {
     position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 4px auto 14px;
+    padding: 6px 0;
+  }
+  .orb-deco {
+    position: absolute;
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .orb-1 { width: 42px; height: 42px; background: #FCE7F3; left: 18px; top: 14px; opacity: 0.85; }
+  .orb-2 { width: 28px; height: 28px; background: #DCFCE7; right: 26px; top: 20px; opacity: 0.9; }
+  .orb-3 { width: 34px; height: 34px; background: #FEF3C7; right: 18px; bottom: 16px; opacity: 0.9; }
+  .orb-4 { width: 22px; height: 22px; background: #FBCFE8; left: 32px; bottom: 22px; opacity: 0.85; }
+  .big-circle {
+    width: 196px;
+    height: 196px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 30% 25%, #FFFFFF 0%, #FFF5FA 65%, #FCE7F3 100%);
+    border: 2.5px solid #F9A8D4;
+    box-shadow: 0 0 0 8px rgba(252, 231, 243, 0.55), 0 16px 36px rgba(236, 72, 153, 0.14);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+    position: relative;
+    z-index: 1;
   }
   .big-money-label {
-    font-size: 13px;
+    font-size: 12px;
     font-weight: 700;
     color: var(--rose-deep);
-    letter-spacing: 0.03em;
-    margin-bottom: 4px;
+    letter-spacing: 0.02em;
+    margin-bottom: 2px;
   }
   .big-money-val {
     font-family: "Fraunces", Georgia, serif;
-    font-size: 46px;
+    font-size: 45px;
     font-weight: 700;
     color: #BE185D;
-    line-height: 1.08;
+    line-height: 1.05;
     font-variant-numeric: tabular-nums;
   }
   .big-money-sub {
-    font-size: 14px;
+    font-size: 12px;
     color: var(--muted);
-    margin-top: 6px;
-    font-weight: 600;
+    margin-top: 5px;
+    font-weight: 700;
+    line-height: 1.3;
+    max-width: 154px;
   }
   .pillar-list {
     display: flex;
@@ -244,13 +279,13 @@
     align-items: center;
     gap: 13px;
     background: var(--card);
-    border: 1.5px solid #F3E8FF;
-    border-radius: 24px;
-    padding: 13px 16px;
-    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.06);
+    border: 1.5px solid #FBCFE8;
+    border-radius: 999px;
+    padding: 11px 15px 11px 12px;
+    box-shadow: 0 8px 20px rgba(236, 72, 153, 0.06);
   }
   .pillar-ico {
-    font-size: 25px;
+    font-size: 24px;
     width: 50px;
     height: 50px;
     border-radius: 50%;
@@ -259,25 +294,29 @@
     justify-content: center;
     flex-shrink: 0;
   }
-  .pillar-body { flex: 1; }
-  .pillar-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
-  .pillar-sub { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 2px; }
+  .pillar-body { flex: 1; min-width: 0; }
+  .pillar-title { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.22; }
+  .pillar-sub { font-size: 12px; font-weight: 600; color: var(--muted); margin-top: 2px; line-height: 1.25; }
   .pillar-amt {
     font-family: "Fraunces", Georgia, serif;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
+    background: #FFF5F8;
+    padding: 7px 12px;
+    border-radius: 999px;
+    border: 1px solid #FBCFE8;
   }
-  /* Month Header — Nature + Princess Pastel */
+  /* Month Header — Organic Rounded Cloud + Circle Badge */
   .month-hero {
     position: relative;
     overflow: hidden;
     background: linear-gradient(135deg, #FCE7F3 0%, #ECFDF5 58%, #FEF9C3 100%);
     border: 1.5px solid #FBCFE8;
     color: var(--ink);
-    border-radius: 28px;
-    padding: 18px 18px;
+    border-radius: 38px 34px 40px 34px;
+    padding: 15px 18px;
     margin-bottom: 13px;
     box-shadow: var(--shadow-soft);
     display: flex;
@@ -292,37 +331,43 @@
   }
   .month-hero-left h2 {
     font-family: "Fraunces", Georgia, serif;
-    font-size: 24px;
+    font-size: 23px;
     font-weight: 700;
     color: #831843;
     margin: 2px 0 3px;
   }
   .month-hero-left .mh-meta {
-    font-size: 13.5px;
-    font-weight: 600;
+    font-size: 13px;
+    font-weight: 700;
     color: var(--sage-deep);
   }
   .month-hero-right {
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.94);
+    border: 2px solid #F9A8D4;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
     text-align: center;
-    background: rgba(255, 255, 255, 0.9);
-    border: 1.5px solid #FBCFE8;
-    padding: 10px 15px;
-    border-radius: 22px;
     flex-shrink: 0;
-    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.08);
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.12);
   }
   .month-hero-right .mh-total {
     font-family: "Fraunces", Georgia, serif;
-    font-size: 27px;
+    font-size: 24px;
     font-weight: 700;
     color: #BE185D;
     line-height: 1.05;
     font-variant-numeric: tabular-nums;
   }
   .month-hero-right .mh-usd {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     color: var(--muted);
+    margin-top: 2px;
   }
   .tx-list {
     display: flex;
@@ -332,17 +377,17 @@
   .tx-card {
     background: var(--card);
     border: 1.5px solid #FCE7F3;
-    border-radius: 24px;
-    padding: 13px 15px;
+    border-radius: 36px;
+    padding: 12px 15px 12px 12px;
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 5px 16px rgba(157, 23, 77, 0.05);
+    box-shadow: 0 6px 18px rgba(157, 23, 77, 0.05);
   }
   .tx-ico {
     font-size: 23px;
-    width: 46px;
-    height: 46px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -353,11 +398,11 @@
   .tx-ico.extras { background: linear-gradient(135deg, #DCFCE7 0%, #FEF3C7 100%); }
   .tx-mid { flex: 1; min-width: 0; }
   .tx-date { font-size: 12px; font-weight: 700; color: #BE185D; margin-bottom: 2px; }
-  .tx-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .tx-title { font-size: 14.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
   .tx-chan {
     display: inline-block;
     margin-top: 5px;
-    font-size: 11.5px;
+    font-size: 11px;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 999px;
@@ -367,9 +412,13 @@
   }
   .tx-amt {
     font-family: "Fraunces", Georgia, serif;
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 700;
     color: #831843;
+    background: #FFF5F8;
+    border: 1px solid #FBCFE8;
+    padding: 7px 12px;
+    border-radius: 999px;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
@@ -377,8 +426,8 @@
   .bar-panel {
     background: var(--card);
     border: 1.5px solid #FBCFE8;
-    border-radius: 26px;
-    padding: 16px 17px;
+    border-radius: 34px;
+    padding: 16px 18px;
     margin-bottom: 12px;
     box-shadow: var(--shadow-soft);
   }
@@ -400,15 +449,22 @@
     color: var(--ink);
   }
   .bar-track {
-    height: 18px;
+    height: 20px;
     background: #FFF1F6;
     border: 1px solid #FCE7F3;
     border-radius: 999px;
     overflow: hidden;
     display: flex;
+    padding: 2px;
   }
-  .bar-fill-casa { background: linear-gradient(90deg, #F472B6, #EC4899); height: 100%; }
-  .bar-fill-extra { background: linear-gradient(90deg, #4ADE80, #FBBF24); height: 100%; }
+  .bar-fill-casa { background: linear-gradient(90deg, #F472B6, #EC4899); height: 100%; border-radius: 999px; }
+  .bar-fill-extra { background: linear-gradient(90deg, #4ADE80, #FBBF24); height: 100%; border-radius: 999px; margin-left: 2px; }
+  .wave-divider {
+    width: 100%;
+    height: 16px;
+    margin: 10px 0 8px;
+    display: block;
+  }
   .legend {
     display: flex;
     flex-direction: column;
@@ -416,9 +472,6 @@
     font-size: 13px;
     font-weight: 700;
     color: var(--muted);
-    margin-top: 12px;
-    padding-top: 10px;
-    border-top: 1px dashed #FBCFE8;
   }
   .dot {
     display: inline-block;
@@ -429,21 +482,29 @@
     vertical-align: middle;
   }
   .note-box {
-    background: rgba(255, 255, 255, 0.85);
+    background: rgba(255, 255, 255, 0.88);
     border: 1.5px solid #BBF7D0;
-    border-radius: 22px;
-    padding: 12px 15px;
-    font-size: 13px;
-    font-weight: 600;
+    border-radius: 999px;
+    padding: 11px 18px;
+    font-size: 12.5px;
+    font-weight: 700;
     color: #166534;
-    line-height: 1.45;
+    line-height: 1.4;
+    text-align: center;
   }
-  /* Bottom Controls */
+  .note-cloud {
+    border-radius: 30px;
+    text-align: left;
+    padding: 13px 17px;
+  }
+  /* Bottom Controls — soft curved pill bar */
   .bottombar {
-    background: rgba(255, 255, 255, 0.92);
+    background: rgba(255, 255, 255, 0.94);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    border-top: 1px solid rgba(251, 207, 232, 0.7);
+    border-top: 1.5px solid rgba(251, 207, 232, 0.7);
+    border-radius: 28px 28px 0 0;
+    box-shadow: 0 -6px 20px rgba(236, 72, 153, 0.05);
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
     display: flex;
     gap: 10px;
@@ -598,6 +659,17 @@
     </svg>
   `;
 
+  const waveBottomSvg = `
+    <svg class="hero-wave" viewBox="0 0 400 22" preserveAspectRatio="none">
+      <path d="M0,12 C75,24 140,2 220,14 C300,24 355,6 400,13 L400,22 L0,22 Z" fill="rgba(255,255,255,0.62)"/>
+    </svg>
+  `;
+  const waveDividerSvg = `
+    <svg class="wave-divider" viewBox="0 0 320 16" fill="none">
+      <path d="M6,8 Q44,1 82,8 T158,8 T234,8 T314,8" stroke="#F9A8D4" stroke-width="2.2" stroke-linecap="round" fill="none"/>
+    </svg>
+  `;
+
   function render(data) {
     const months = data.months || [];
     const firstLabel = months.length ? months[0].label : "";
@@ -612,15 +684,22 @@
       <section class="slide">
         <div class="hero">
           ${floralSvg}
+          ${waveBottomSvg}
           <div class="hero-tag">👑 Al día: ${data.updated_es}</div>
           <h1>Hola Tanya 🌸</h1>
           <p>Te preparé este rinconcito claro y bonito para que veas mes por mes toda la plata que te he mandado para ti, nuestra hija y la casa.</p>
         </div>
 
-        <div class="big-money-box">
-          <div class="big-money-label">Total que te he enviado</div>
-          <div class="big-money-val">${fmt(data.total_all)}</div>
-          <div class="big-money-sub">${data.total_count} envíos de ${rangeLabel}</div>
+        <div class="circle-stage">
+          <div class="orb-deco orb-1"></div>
+          <div class="orb-deco orb-2"></div>
+          <div class="orb-deco orb-3"></div>
+          <div class="orb-deco orb-4"></div>
+          <div class="big-circle">
+            <div class="big-money-label">Total enviado</div>
+            <div class="big-money-val">${fmt(data.total_all)}</div>
+            <div class="big-money-sub">${data.total_count} envíos · ${rangeLabel}</div>
+          </div>
         </div>
 
         <div class="pillar-list">
@@ -628,23 +707,23 @@
             <div class="pillar-ico" style="background:linear-gradient(135deg,#FCE7F3,#FBCFE8);">💖</div>
             <div class="pillar-body">
               <div class="pillar-title">Para ti, nuestra hija y la casa</div>
-              <div class="pillar-sub">Comida, hogar y gastos del día a día</div>
+              <div class="pillar-sub">Comida, hogar y día a día</div>
             </div>
             <div class="pillar-amt" style="color:var(--rose-deep);">${fmt(data.total_casa)}</div>
           </div>
 
-          <div class="pillar" style="border-color:#DCFCE7;">
+          <div class="pillar" style="border-color:#BBF7D0;">
             <div class="pillar-ico" style="background:linear-gradient(135deg,#DCFCE7,#FEF3C7);">🌿</div>
             <div class="pillar-body">
-              <div class="pillar-title">Finca, arreglos y tu familia</div>
-              <div class="pillar-sub">Bombas, guadaña, internet y ayuda a tu papá</div>
+              <div class="pillar-title">Regalos, finca y tu familia</div>
+              <div class="pillar-sub">Cómoda, bombas, guadaña, internet y papá</div>
             </div>
-            <div class="pillar-amt" style="color:var(--sage-deep);">${fmt(data.total_extras)}</div>
+            <div class="pillar-amt" style="color:var(--sage-deep);background:#F0FDF4;border-color:#BBF7D0;">${fmt(data.total_extras)}</div>
           </div>
         </div>
 
         <div class="note-box">
-          🌿 Desliza hacia la izquierda o toca el botón rosado para ver mes por mes.
+          🌿 Desliza o toca el botón rosado para ver mes por mes
         </div>
       </section>
     `);
@@ -704,22 +783,29 @@
 
     slidesHtml.push(`
       <section class="slide">
-        <div class="big-money-box" style="margin-bottom:12px;">
-          <div class="big-money-label">👑 Todo lo enviado (${rangeLabel})</div>
-          <div class="big-money-val">${fmt(data.total_all)}</div>
-          <div class="big-money-sub">En promedio son <strong>${fmt(data.avg_month)} cada mes</strong></div>
+        <div class="circle-stage">
+          <div class="orb-deco orb-1"></div>
+          <div class="orb-deco orb-2"></div>
+          <div class="orb-deco orb-3"></div>
+          <div class="orb-deco orb-4"></div>
+          <div class="big-circle">
+            <div class="big-money-label">👑 Todo lo enviado</div>
+            <div class="big-money-val">${fmt(data.total_all)}</div>
+            <div class="big-money-sub">Promedio: <strong>${fmt(data.avg_month)} / mes</strong></div>
+          </div>
         </div>
 
         <div class="bar-panel">
           <h3>Cada mes junto</h3>
           ${barsHtml}
+          ${waveDividerSvg}
           <div class="legend">
             <span><i class="dot" style="background:#EC4899;"></i>Para ti, nuestra hija y la casa (${fmt(data.total_casa)})</span>
-            <span><i class="dot" style="background:#4ADE80;"></i>Finca, naturaleza y ayudas (${fmt(data.total_extras)})</span>
+            <span><i class="dot" style="background:#4ADE80;"></i>Regalos, finca y ayudas (${fmt(data.total_extras)})</span>
           </div>
         </div>
 
-        <div class="note-box">
+        <div class="note-box note-cloud">
           🌸 <strong>Siempre al día:</strong> Guarda este enlace. Cada vez que te mande plata, esta misma página se actualizará solita.
         </div>
       </section>
