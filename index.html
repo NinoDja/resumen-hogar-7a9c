@@ -4,29 +4,34 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
 <meta name="robots" content="noindex, nofollow" />
-<title>Lo que te he enviado — Resumen claro</title>
+<title>Con cariño para Tanya — Nuestros envíos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Quicksand:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #F3F6FA;
-    --card: #FFFFFF;
-    --ink: #0F172A;
-    --muted: #64748B;
-    --teal: #0D9488;
-    --teal-soft: #CCFBF1;
-    --teal-dark: #0F766E;
-    --amber: #D97706;
-    --amber-soft: #FEF3C7;
-    --blue-soft: #EFF6FF;
-    --blue-dark: #1D4ED8;
-    --border: #E2E8F0;
-    --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+    --bg: linear-gradient(180deg, #FFF5F8 0%, #F5FBF6 54%, #FFF9F0 100%);
+    --card: rgba(255, 255, 255, 0.94);
+    --ink: #3D2634;
+    --muted: #7C6372;
+    --rose: #EC4899;
+    --rose-deep: #9D174D;
+    --rose-soft: #FCE7F3;
+    --rose-border: #FBCFE8;
+    --sage: #22C55E;
+    --sage-deep: #166534;
+    --sage-soft: #DCFCE7;
+    --gold: #F59E0B;
+    --gold-deep: #92400E;
+    --gold-soft: #FEF3C7;
+    --shadow-soft: 0 12px 30px rgba(219, 39, 119, 0.08), 0 4px 12px rgba(22, 101, 52, 0.04);
   }
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body {
     height: 100%;
-    background: var(--bg);
+    background: #FFF6F9;
     color: var(--ink);
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    font-family: "Quicksand", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     overflow: hidden;
   }
   .app {
@@ -36,62 +41,101 @@
     display: flex;
     flex-direction: column;
     background: var(--bg);
+    position: relative;
+  }
+  /* Subtle botanical background glow */
+  .app::before {
+    content: "";
+    position: absolute;
+    top: -60px;
+    right: -60px;
+    width: 220px;
+    height: 220px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(244, 114, 182, 0.14) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .app::after {
+    content: "";
+    position: absolute;
+    bottom: 60px;
+    left: -60px;
+    width: 240px;
+    height: 240px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(74, 222, 128, 0.13) 0%, transparent 70%);
+    pointer-events: none;
   }
   /* Top Nav Tabs */
   .topbar {
-    padding: 12px 14px 8px;
-    background: var(--card);
-    border-bottom: 1px solid var(--border);
+    padding: 12px 14px 10px;
+    background: rgba(255, 255, 255, 0.86);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(251, 207, 232, 0.65);
     flex-shrink: 0;
+    z-index: 2;
   }
   .progress-row {
     display: flex;
-    gap: 5px;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
     margin-bottom: 10px;
   }
-  .prog-seg {
-    flex: 1;
-    height: 4px;
+  .prog-dot {
+    width: 10px;
+    height: 8px;
     border-radius: 99px;
-    background: #E2E8F0;
-    transition: background 0.25s ease;
+    background: #FBCFE8;
+    transition: all 0.28s ease;
   }
-  .prog-seg.done { background: #5EEAD4; }
-  .prog-seg.active { background: var(--teal); }
+  .prog-dot.done {
+    background: #86EFAC;
+    width: 14px;
+  }
+  .prog-dot.active {
+    background: linear-gradient(90deg, #EC4899, #F59E0B);
+    width: 26px;
+  }
   .tabs {
     display: flex;
+    justify-content: center;
     gap: 6px;
     overflow-x: auto;
     scrollbar-width: none;
   }
   .tabs::-webkit-scrollbar { display: none; }
   .tab-btn {
-    border: 1px solid var(--border);
-    background: #F8FAFC;
+    border: 1px solid #FBCFE8;
+    background: #FFF9FB;
     color: var(--muted);
-    font-size: 13px;
+    font-family: inherit;
+    font-size: 12px;
     font-weight: 700;
-    padding: 7px 13px;
+    padding: 6px 11px;
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
-    transition: all 0.2s ease;
+    transition: all 0.22s ease;
   }
   .tab-btn.active {
-    background: var(--ink);
+    background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
     color: #FFFFFF;
-    border-color: var(--ink);
+    border-color: transparent;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.28);
   }
   /* Slides viewport */
   .viewport {
     flex: 1;
     position: relative;
     overflow: hidden;
+    z-index: 1;
   }
   .track {
     display: flex;
     height: 100%;
-    transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
     will-change: transform;
   }
   .slide {
@@ -99,70 +143,88 @@
     width: 100%;
     height: 100%;
     overflow-y: auto;
-    padding: 14px 14px 18px;
+    padding: 14px 15px 20px;
     -webkit-overflow-scrolling: touch;
   }
-  /* Cards */
+  /* Princess Nature Hero */
   .hero {
-    background: linear-gradient(145deg, #0F172A 0%, #1E293B 100%);
-    color: #FFFFFF;
-    border-radius: 20px;
-    padding: 22px 20px;
-    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(145deg, #FFF0F6 0%, #FCE7F3 52%, #FEF3C7 100%);
+    border: 1.5px solid #FBCFE8;
+    color: var(--ink);
+    border-radius: 28px;
+    padding: 20px 20px 18px;
+    box-shadow: var(--shadow-soft);
     margin-bottom: 14px;
   }
+  .hero-flora {
+    position: absolute;
+    right: -6px;
+    top: -6px;
+    width: 108px;
+    height: 108px;
+    opacity: 0.45;
+    pointer-events: none;
+  }
   .hero-tag {
-    display: inline-block;
-    background: rgba(94, 234, 212, 0.16);
-    color: #99F6E4;
-    border: 1px solid rgba(94, 234, 212, 0.35);
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(255, 255, 255, 0.85);
+    color: var(--rose-deep);
+    border: 1px solid #FBCFE8;
     font-size: 12px;
     font-weight: 700;
-    padding: 4px 11px;
+    padding: 5px 12px;
     border-radius: 999px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .hero h1 {
-    font-size: 24px;
-    font-weight: 800;
-    line-height: 1.2;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #831843;
+    line-height: 1.15;
     margin-bottom: 8px;
   }
   .hero p {
     font-size: 15px;
-    color: #CBD5E1;
-    line-height: 1.45;
+    font-weight: 600;
+    color: #5C3D4E;
+    line-height: 1.48;
   }
+  /* Cloud Money Pill */
   .big-money-box {
-    background: #FFFFFF;
-    border: 2px solid #99F6E4;
-    border-radius: 20px;
-    padding: 20px 18px;
+    background: var(--card);
+    border: 2px solid #FBCFE8;
+    border-radius: 28px;
+    padding: 18px 18px 16px;
     text-align: center;
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow-soft);
     margin-bottom: 14px;
+    position: relative;
   }
   .big-money-label {
     font-size: 13px;
     font-weight: 700;
-    color: var(--teal-dark);
-    text-transform: uppercase;
-    letter-spacing: 0.04em;
+    color: var(--rose-deep);
+    letter-spacing: 0.03em;
     margin-bottom: 4px;
   }
   .big-money-val {
+    font-family: "Fraunces", Georgia, serif;
     font-size: 46px;
-    font-weight: 900;
-    color: var(--teal-dark);
-    letter-spacing: -0.03em;
-    line-height: 1.05;
+    font-weight: 700;
+    color: #BE185D;
+    line-height: 1.08;
     font-variant-numeric: tabular-nums;
   }
   .big-money-sub {
     font-size: 14px;
     color: var(--muted);
     margin-top: 6px;
-    font-weight: 500;
+    font-weight: 600;
   }
   .pillar-list {
     display: flex;
@@ -173,42 +235,44 @@
   .pillar {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 13px;
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 14px 15px;
-    box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+    border: 1.5px solid #F3E8FF;
+    border-radius: 24px;
+    padding: 13px 16px;
+    box-shadow: 0 6px 18px rgba(236, 72, 153, 0.06);
   }
   .pillar-ico {
-    font-size: 28px;
-    width: 48px;
-    height: 48px;
-    border-radius: 14px;
+    font-size: 25px;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
-    background: #F1F5F9;
   }
   .pillar-body { flex: 1; }
-  .pillar-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.25; }
-  .pillar-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+  .pillar-title { font-size: 15.5px; font-weight: 700; color: var(--ink); line-height: 1.25; }
+  .pillar-sub { font-size: 13px; font-weight: 600; color: var(--muted); margin-top: 2px; }
   .pillar-amt {
-    font-size: 20px;
-    font-weight: 900;
-    color: var(--ink);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  /* Month Header */
+  /* Month Header — Nature + Princess Pastel */
   .month-hero {
-    background: linear-gradient(135deg, #0F766E 0%, #0D9488 100%);
-    color: #FFFFFF;
-    border-radius: 20px;
-    padding: 18px 20px;
-    margin-bottom: 12px;
-    box-shadow: var(--shadow);
+    position: relative;
+    overflow: hidden;
+    background: linear-gradient(135deg, #FCE7F3 0%, #ECFDF5 58%, #FEF9C3 100%);
+    border: 1.5px solid #FBCFE8;
+    color: var(--ink);
+    border-radius: 28px;
+    padding: 18px 18px;
+    margin-bottom: 13px;
+    box-shadow: var(--shadow-soft);
     display: flex;
     justify-content: space-between;
     align-items: center;
@@ -217,36 +281,41 @@
   .month-hero-left .mh-eyebrow {
     font-size: 12px;
     font-weight: 700;
-    opacity: 0.88;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
+    color: var(--rose-deep);
   }
   .month-hero-left h2 {
+    font-family: "Fraunces", Georgia, serif;
     font-size: 24px;
-    font-weight: 800;
-    margin: 2px 0 4px;
+    font-weight: 700;
+    color: #831843;
+    margin: 2px 0 3px;
   }
   .month-hero-left .mh-meta {
     font-size: 13.5px;
-    opacity: 0.92;
+    font-weight: 600;
+    color: var(--sage-deep);
   }
   .month-hero-right {
-    text-align: right;
-    background: rgba(255, 255, 255, 0.16);
-    padding: 10px 14px;
-    border-radius: 14px;
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    border: 1.5px solid #FBCFE8;
+    padding: 10px 15px;
+    border-radius: 22px;
     flex-shrink: 0;
+    box-shadow: 0 4px 12px rgba(236, 72, 153, 0.08);
   }
   .month-hero-right .mh-total {
-    font-size: 28px;
-    font-weight: 900;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 27px;
+    font-weight: 700;
+    color: #BE185D;
     line-height: 1.05;
     font-variant-numeric: tabular-nums;
   }
   .month-hero-right .mh-usd {
     font-size: 11px;
     font-weight: 700;
-    opacity: 0.9;
+    color: var(--muted);
   }
   .tx-list {
     display: flex;
@@ -255,60 +324,63 @@
   }
   .tx-card {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 13px 14px;
+    border: 1.5px solid #FCE7F3;
+    border-radius: 24px;
+    padding: 13px 15px;
     display: flex;
     align-items: center;
     gap: 12px;
-    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 5px 16px rgba(157, 23, 77, 0.05);
   }
   .tx-ico {
-    font-size: 24px;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
+    font-size: 23px;
+    width: 46px;
+    height: 46px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
     flex-shrink: 0;
   }
-  .tx-ico.casa { background: var(--teal-soft); }
-  .tx-ico.extras { background: var(--amber-soft); }
+  .tx-ico.casa { background: linear-gradient(135deg, #FCE7F3 0%, #FBCFE8 100%); }
+  .tx-ico.extras { background: linear-gradient(135deg, #DCFCE7 0%, #FEF3C7 100%); }
   .tx-mid { flex: 1; min-width: 0; }
-  .tx-date { font-size: 12px; font-weight: 700; color: var(--muted); margin-bottom: 2px; }
+  .tx-date { font-size: 12px; font-weight: 700; color: #BE185D; margin-bottom: 2px; }
   .tx-title { font-size: 15px; font-weight: 700; color: var(--ink); line-height: 1.25; }
   .tx-chan {
     display: inline-block;
     margin-top: 5px;
     font-size: 11.5px;
     font-weight: 700;
-    padding: 3px 9px;
+    padding: 3px 10px;
     border-radius: 999px;
-    background: #F1F5F9;
-    color: #334155;
+    background: #F0FDF4;
+    border: 1px solid #BBF7D0;
+    color: #166534;
   }
   .tx-amt {
-    font-size: 21px;
-    font-weight: 900;
-    color: var(--ink);
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: #831843;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
-  /* Summary Bars */
+  /* Soft Ribbon Summary */
   .bar-panel {
     background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 18px;
-    padding: 16px;
+    border: 1.5px solid #FBCFE8;
+    border-radius: 26px;
+    padding: 16px 17px;
     margin-bottom: 12px;
-    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    box-shadow: var(--shadow-soft);
   }
   .bar-panel h3 {
-    font-size: 15px;
-    font-weight: 800;
+    font-family: "Fraunces", Georgia, serif;
+    font-size: 17px;
+    font-weight: 700;
     margin-bottom: 12px;
-    color: var(--ink);
+    color: #831843;
   }
   .bar-row { margin-bottom: 12px; }
   .bar-row:last-child { margin-bottom: 0; }
@@ -318,84 +390,94 @@
     font-size: 14px;
     font-weight: 700;
     margin-bottom: 5px;
+    color: var(--ink);
   }
   .bar-track {
-    height: 16px;
-    background: #F1F5F9;
+    height: 18px;
+    background: #FFF1F6;
+    border: 1px solid #FCE7F3;
     border-radius: 999px;
     overflow: hidden;
     display: flex;
   }
-  .bar-fill-casa { background: var(--teal); height: 100%; }
-  .bar-fill-extra { background: #F59E0B; height: 100%; }
+  .bar-fill-casa { background: linear-gradient(90deg, #F472B6, #EC4899); height: 100%; }
+  .bar-fill-extra { background: linear-gradient(90deg, #4ADE80, #FBBF24); height: 100%; }
   .legend {
     display: flex;
     flex-direction: column;
     gap: 6px;
     font-size: 13px;
-    font-weight: 600;
+    font-weight: 700;
     color: var(--muted);
     margin-top: 12px;
     padding-top: 10px;
-    border-top: 1px solid #F1F5F9;
+    border-top: 1px dashed #FBCFE8;
   }
   .dot {
     display: inline-block;
-    width: 10px;
-    height: 10px;
-    border-radius: 3px;
-    margin-right: 5px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    margin-right: 6px;
     vertical-align: middle;
   }
   .note-box {
-    background: #F8FAFC;
-    border: 1px solid var(--border);
-    border-radius: 14px;
-    padding: 12px 14px;
-    font-size: 12.5px;
-    color: var(--muted);
+    background: rgba(255, 255, 255, 0.85);
+    border: 1.5px solid #BBF7D0;
+    border-radius: 22px;
+    padding: 12px 15px;
+    font-size: 13px;
+    font-weight: 600;
+    color: #166534;
     line-height: 1.45;
   }
   /* Bottom Controls */
   .bottombar {
-    background: var(--card);
-    border-top: 1px solid var(--border);
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-top: 1px solid rgba(251, 207, 232, 0.7);
     padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
     display: flex;
     gap: 10px;
     flex-shrink: 0;
+    z-index: 2;
   }
   .nav-btn {
     flex: 1;
     border: none;
-    border-radius: 14px;
+    font-family: inherit;
+    border-radius: 999px;
     padding: 13px 16px;
     font-size: 15px;
-    font-weight: 800;
+    font-weight: 700;
     cursor: pointer;
-    transition: opacity 0.15s ease, transform 0.1s ease;
+    transition: transform 0.12s ease, opacity 0.15s ease;
   }
-  .nav-btn:active { transform: scale(0.98); }
+  .nav-btn:active { transform: scale(0.97); }
   .nav-prev {
-    background: #F1F5F9;
-    color: var(--ink);
-    flex: 0.75;
+    background: #FDF2F8;
+    border: 1.5px solid #FBCFE8;
+    color: #9D174D;
+    flex: 0.72;
   }
   .nav-next {
-    background: var(--teal);
+    background: linear-gradient(135deg, #EC4899 0%, #DB2777 100%);
     color: #FFFFFF;
-    flex: 1.25;
+    flex: 1.28;
+    box-shadow: 0 6px 16px rgba(236, 72, 153, 0.28);
   }
   .nav-btn:disabled {
-    opacity: 0.38;
+    opacity: 0.35;
     cursor: default;
+    box-shadow: none;
   }
   .loading {
     padding: 40px 20px;
     text-align: center;
-    color: var(--muted);
-    font-size: 15px;
-    font-weight: 600;
+    color: var(--rose-deep);
+    font-size: 16px;
+    font-weight: 700;
   }
 </style>
 </head>
@@ -408,13 +490,13 @@
 
   <div class="viewport" id="viewport">
     <div class="track" id="track">
-      <div class="loading">Cargando información...</div>
+      <div class="loading">🌸 Cargando tu resumen...</div>
     </div>
   </div>
 
   <div class="bottombar">
     <button class="nav-btn nav-prev" id="prevBtn">← Atrás</button>
-    <button class="nav-btn nav-next" id="nextBtn">Empezar →</button>
+    <button class="nav-btn nav-next" id="nextBtn">Ver mes por mes →</button>
   </div>
 </div>
 
@@ -443,12 +525,10 @@
     currentIdx = idx;
     track.style.transform = `translateX(-${idx * 100}%)`;
 
-    // Update progress bars
     Array.from(progressRow.children).forEach((el, i) => {
-      el.className = "prog-seg" + (i < idx ? " done" : i === idx ? " active" : "");
+      el.className = "prog-dot" + (i < idx ? " done" : i === idx ? " active" : "");
     });
 
-    // Update tabs
     Array.from(tabsRow.children).forEach((el, i) => {
       el.className = "tab-btn" + (i === idx ? " active" : "");
       if (i === idx) {
@@ -456,23 +536,17 @@
       }
     });
 
-    // Update buttons
     prevBtn.disabled = idx === 0;
     if (idx === 0) {
-      nextBtn.textContent = "Ver mes por mes →";
-      nextBtn.disabled = false;
+      nextBtn.textContent = "Ver mes por mes 🌸";
     } else if (idx === slidesCount - 1) {
       nextBtn.textContent = "Volver al inicio ↺";
-      nextBtn.disabled = false;
     } else if (idx === slidesCount - 2) {
-      nextBtn.textContent = "Ver resumen total →";
-      nextBtn.disabled = false;
+      nextBtn.textContent = "Ver el total final ✨";
     } else {
       nextBtn.textContent = "Siguiente mes →";
-      nextBtn.disabled = false;
     }
 
-    // Reset vertical scroll of active slide
     if (track.children[idx]) {
       track.children[idx].scrollTop = 0;
     }
@@ -484,7 +558,6 @@
     else goTo(currentIdx + 1);
   });
 
-  // Touch swipe support
   let startX = 0, startY = 0, tracking = false;
   viewport.addEventListener("touchstart", (e) => {
     if (e.touches.length !== 1) return;
@@ -503,6 +576,18 @@
     }
   }, { passive: true });
 
+  const floralSvg = `
+    <svg class="hero-flora" viewBox="0 0 120 120" fill="none">
+      <circle cx="84" cy="36" r="18" fill="#F9A8D4"/>
+      <circle cx="64" cy="24" r="14" fill="#FDE68A"/>
+      <circle cx="96" cy="58" r="14" fill="#A7F3D0"/>
+      <circle cx="78" cy="40" r="8" fill="#FFFFFF"/>
+      <path d="M26 92 C42 62, 68 56, 98 70" stroke="#4ADE80" stroke-width="4" stroke-linecap="round"/>
+      <ellipse cx="46" cy="74" rx="10" ry="5" transform="rotate(-30 46 74)" fill="#86EFAC"/>
+      <ellipse cx="68" cy="68" rx="10" ry="5" transform="rotate(20 68 68)" fill="#86EFAC"/>
+    </svg>
+  `;
+
   function render(data) {
     const months = data.months || [];
     const firstLabel = months.length ? months[0].label : "";
@@ -510,45 +595,46 @@
     const rangeLabel = firstLabel === lastLabel ? firstLabel : `${firstLabel} – ${lastLabel}`;
 
     const slidesHtml = [];
-    const tabLabels = ["Inicio"];
+    const tabLabels = ["🌸 Inicio"];
 
     // 1. INTRO SLIDE
     slidesHtml.push(`
       <section class="slide">
         <div class="hero">
-          <div class="hero-tag">Actualizado al ${data.updated_es}</div>
-          <h1>Hola Tanya 👋</h1>
-          <p>Te preparé esta página sencilla para que puedas ver, mes por mes y con total claridad, toda la plata que te he mandado.</p>
+          ${floralSvg}
+          <div class="hero-tag">👑 Al día: ${data.updated_es}</div>
+          <h1>Hola Tanya 🌸</h1>
+          <p>Te preparé este rinconcito claro y bonito para que veas mes por mes toda la plata que te he mandado para ti, nuestra hija y la casa.</p>
         </div>
 
         <div class="big-money-box">
-          <div class="big-money-label">Total que te he mandado</div>
-          <div class="big-money-val">${fmt(data.total_all)} <span style="font-size:20px;font-weight:700;">dólares</span></div>
-          <div class="big-money-sub">${data.total_count} envíos entre ${rangeLabel}</div>
+          <div class="big-money-label">Total que te he enviado</div>
+          <div class="big-money-val">${fmt(data.total_all)}</div>
+          <div class="big-money-sub">${data.total_count} envíos de ${rangeLabel}</div>
         </div>
 
         <div class="pillar-list">
           <div class="pillar">
-            <div class="pillar-ico" style="background:var(--teal-soft);">🏠</div>
+            <div class="pillar-ico" style="background:linear-gradient(135deg,#FCE7F3,#FBCFE8);">🏡</div>
             <div class="pillar-body">
-              <div class="pillar-title">Para ti y nuestra hija</div>
-              <div class="pillar-sub">Plata directa para la casa y comida</div>
+              <div class="pillar-title">Para ti, nuestra hija y la casa</div>
+              <div class="pillar-sub">Comida, hogar y gastos del día a día</div>
             </div>
-            <div class="pillar-amt" style="color:var(--teal-dark);">${fmt(data.total_casa)}</div>
+            <div class="pillar-amt" style="color:var(--rose-deep);">${fmt(data.total_casa)}</div>
           </div>
 
-          <div class="pillar">
-            <div class="pillar-ico" style="background:var(--amber-soft);">🛠️</div>
+          <div class="pillar" style="border-color:#DCFCE7;">
+            <div class="pillar-ico" style="background:linear-gradient(135deg,#DCFCE7,#FEF3C7);">🌿</div>
             <div class="pillar-body">
-              <div class="pillar-title">Finca, internet y tu familia</div>
-              <div class="pillar-sub">Bombas de agua, guadaña, internet y ayuda</div>
+              <div class="pillar-title">Finca, arreglos y tu familia</div>
+              <div class="pillar-sub">Bombas, guadaña, internet y ayuda a tu papá</div>
             </div>
-            <div class="pillar-amt" style="color:var(--amber);">${fmt(data.total_extras)}</div>
+            <div class="pillar-amt" style="color:var(--sage-deep);">${fmt(data.total_extras)}</div>
           </div>
         </div>
 
         <div class="note-box">
-          👆 Desliza hacia la izquierda o toca el botón verde abajo para ver cada mes uno por uno.
+          🌿 Desliza hacia la izquierda o toca el botón rosado para ver mes por mes.
         </div>
       </section>
     `);
@@ -572,13 +658,13 @@
         <section class="slide">
           <div class="month-hero">
             <div class="month-hero-left">
-              <div class="mh-eyebrow">Envíos del mes</div>
+              <div class="mh-eyebrow">🌸 Envíos de este mes</div>
               <h2>${m.label}</h2>
-              <div class="mh-meta">${m.count} ${m.count === 1 ? "envío" : "envíos"} realizados</div>
+              <div class="mh-meta">🌿 ${m.count} ${m.count === 1 ? "envío recibido" : "envíos recibidos"}</div>
             </div>
             <div class="month-hero-right">
               <div class="mh-total">${fmt(m.total)}</div>
-              <div class="mh-usd">DÓLARES</div>
+              <div class="mh-usd">dólares</div>
             </div>
           </div>
           <div class="tx-list">${txHtml}</div>
@@ -587,7 +673,7 @@
     });
 
     // 3. FINAL SUMMARY SLIDE
-    tabLabels.push("Resumen");
+    tabLabels.push("👑 Total");
     const maxMonth = Math.max(...months.map(m => m.total), 1);
     const barsHtml = months.map((m) => {
       const pctCasa = (m.casa / maxMonth) * 100;
@@ -596,7 +682,7 @@
         <div class="bar-row">
           <div class="bar-top">
             <span>${m.label}</span>
-            <span>${fmt(m.total)}</span>
+            <span style="color:var(--rose-deep);">${fmt(m.total)}</span>
           </div>
           <div class="bar-track">
             <div class="bar-fill-casa" style="width:${pctCasa.toFixed(1)}%"></div>
@@ -609,22 +695,22 @@
     slidesHtml.push(`
       <section class="slide">
         <div class="big-money-box" style="margin-bottom:12px;">
-          <div class="big-money-label">Suma total (${rangeLabel})</div>
+          <div class="big-money-label">👑 Todo lo enviado (${rangeLabel})</div>
           <div class="big-money-val">${fmt(data.total_all)}</div>
-          <div class="big-money-sub">En promedio te he mandado <strong>${fmt(data.avg_month)} cada mes</strong></div>
+          <div class="big-money-sub">En promedio son <strong>${fmt(data.avg_month)} cada mes</strong></div>
         </div>
 
         <div class="bar-panel">
-          <h3>Mes por mes</h3>
+          <h3>Cada mes junto</h3>
           ${barsHtml}
           <div class="legend">
-            <span><i class="dot" style="background:var(--teal);"></i>Casa y nuestra hija (${fmt(data.total_casa)})</span>
-            <span><i class="dot" style="background:#F59E0B;"></i>Finca y ayudas (${fmt(data.total_extras)})</span>
+            <span><i class="dot" style="background:#EC4899;"></i>Para ti, nuestra hija y la casa (${fmt(data.total_casa)})</span>
+            <span><i class="dot" style="background:#4ADE80;"></i>Finca, naturaleza y ayudas (${fmt(data.total_extras)})</span>
           </div>
         </div>
 
         <div class="note-box">
-          🔄 <strong>Siempre al día:</strong> Guarda este enlace. Cada vez que te haga un envío nuevo, esta misma página se actualizará sola para que veas el total exacto.
+          🌸 <strong>Siempre al día:</strong> Guarda este enlace. Cada vez que te mande plata, esta misma página se actualizará solita.
         </div>
       </section>
     `);
@@ -632,7 +718,7 @@
     track.innerHTML = slidesHtml.join("");
     slidesCount = slidesHtml.length;
 
-    progressRow.innerHTML = Array.from({ length: slidesCount }, () => `<div class="prog-seg"></div>`).join("");
+    progressRow.innerHTML = Array.from({ length: slidesCount }, () => `<div class="prog-dot"></div>`).join("");
     tabsRow.innerHTML = tabLabels.map((lbl, idx) => `<button class="tab-btn" data-idx="${idx}">${lbl}</button>`).join("");
     Array.from(tabsRow.children).forEach((btn) => {
       btn.addEventListener("click", () => goTo(Number(btn.dataset.idx)));
@@ -641,7 +727,6 @@
     goTo(0);
   }
 
-  // Cargar data.json sin caché para reflejar cambios al instante
   fetch("./data.json?v=" + Date.now(), { cache: "no-store" })
     .then((r) => {
       if (!r.ok) throw new Error("No se pudo cargar data.json");
