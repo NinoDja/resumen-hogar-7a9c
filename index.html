@@ -36,12 +36,14 @@
   }
   .app {
     max-width: 480px;
+    width: 100%;
     height: 100dvh;
     margin: 0 auto;
     display: flex;
     flex-direction: column;
     background: var(--bg);
     position: relative;
+    overflow: hidden;
   }
   /* Subtle botanical background glow */
   .app::before {
@@ -101,7 +103,7 @@
   .tabs {
     display: flex;
     justify-content: center;
-    gap: 6px;
+    gap: 5px;
     overflow-x: auto;
     scrollbar-width: none;
   }
@@ -111,12 +113,13 @@
     background: #FFF9FB;
     color: var(--muted);
     font-family: inherit;
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 700;
-    padding: 6px 11px;
+    padding: 6px 10px;
     border-radius: 999px;
     cursor: pointer;
     white-space: nowrap;
+    flex-shrink: 0;
     transition: all 0.22s ease;
   }
   .tab-btn.active {
@@ -531,8 +534,11 @@
 
     Array.from(tabsRow.children).forEach((el, i) => {
       el.className = "tab-btn" + (i === idx ? " active" : "");
-      if (i === idx) {
-        el.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      if (i === idx && tabsRow.scrollWidth > tabsRow.clientWidth) {
+        tabsRow.scrollTo({
+          left: Math.max(0, el.offsetLeft - tabsRow.clientWidth / 2 + el.clientWidth / 2),
+          behavior: "smooth"
+        });
       }
     });
 
