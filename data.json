@@ -1,5 +1,5 @@
 {
-  "updated_iso": "2026-11-30 17:27",
+  "updated_iso": "2026-11-30 17:32",
   "updated_es": "30 de noviembre de 2026",
   "total_all": 1155.0,
   "total_casa": 650.0,
@@ -36,7 +36,7 @@
           "group_label": "Regalos, finca y ayudas",
           "icon": "📡",
           "title": "Internet Starlink (mensualidad)",
-          "channel": "Pago automático mensual",
+          "channel": "Pago directo mensual",
           "amount": 45.0
         },
         {
@@ -102,7 +102,7 @@
           "group_label": "Regalos, finca y ayudas",
           "icon": "📡",
           "title": "Internet Starlink (mensualidad)",
-          "channel": "Pago automático mensual",
+          "channel": "Pago directo mensual",
           "amount": 45.0
         },
         {
@@ -168,7 +168,7 @@
           "group_label": "Regalos, finca y ayudas",
           "icon": "📡",
           "title": "Internet Starlink (mensualidad)",
-          "channel": "Pago automático mensual",
+          "channel": "Pago directo mensual",
           "amount": 45.0
         },
         {
