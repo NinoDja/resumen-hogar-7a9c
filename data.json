@@ -1,21 +1,21 @@
 {
-  "updated_iso": "2026-11-30 14:53",
+  "updated_iso": "2026-11-30 17:27",
   "updated_es": "30 de noviembre de 2026",
-  "total_all": 1020.0,
+  "total_all": 1155.0,
   "total_casa": 650.0,
-  "total_extras": 370.0,
-  "total_count": 13,
+  "total_extras": 505.0,
+  "total_count": 16,
   "num_months": 3,
-  "avg_month": 340.0,
+  "avg_month": 385.0,
   "months": [
     {
       "month": "2026-09",
       "label": "Septiembre 2026",
       "short": "Sep",
-      "total": 360.0,
+      "total": 405.0,
       "casa": 240.0,
-      "extras": 120.0,
-      "count": 4,
+      "extras": 165.0,
+      "count": 5,
       "items": [
         {
           "date": "2026-09-09",
@@ -27,6 +27,17 @@
           "title": "Para ti, nuestra hija y la casa",
           "channel": "Por Western Union",
           "amount": 100.0
+        },
+        {
+          "date": "2026-09-10",
+          "date_es": "10 de septiembre",
+          "month": "2026-09",
+          "group": "extras",
+          "group_label": "Regalos, finca y ayudas",
+          "icon": "📡",
+          "title": "Internet Starlink (mensualidad)",
+          "channel": "Pago automático mensual",
+          "amount": 45.0
         },
         {
           "date": "2026-09-14",
@@ -67,10 +78,10 @@
       "month": "2026-10",
       "label": "Octubre 2026",
       "short": "Oct",
-      "total": 350.0,
+      "total": 395.0,
       "casa": 190.0,
-      "extras": 160.0,
-      "count": 4,
+      "extras": 205.0,
+      "count": 5,
       "items": [
         {
           "date": "2026-10-02",
@@ -82,6 +93,17 @@
           "title": "Regalo para ti (para comprar una cómoda)",
           "channel": "Por Western Union",
           "amount": 100.0
+        },
+        {
+          "date": "2026-10-10",
+          "date_es": "10 de octubre",
+          "month": "2026-10",
+          "group": "extras",
+          "group_label": "Regalos, finca y ayudas",
+          "icon": "📡",
+          "title": "Internet Starlink (mensualidad)",
+          "channel": "Pago automático mensual",
+          "amount": 45.0
         },
         {
           "date": "2026-10-16",
@@ -122,10 +144,10 @@
       "month": "2026-11",
       "label": "Noviembre 2026",
       "short": "Nov",
-      "total": 310.0,
+      "total": 355.0,
       "casa": 220.0,
-      "extras": 90.0,
-      "count": 5,
+      "extras": 135.0,
+      "count": 6,
       "items": [
         {
           "date": "2026-11-03",
@@ -137,6 +159,17 @@
           "title": "Para ti, nuestra hija y la casa",
           "channel": "A tu Banco Guayaquil",
           "amount": 20.0
+        },
+        {
+          "date": "2026-11-10",
+          "date_es": "10 de noviembre",
+          "month": "2026-11",
+          "group": "extras",
+          "group_label": "Regalos, finca y ayudas",
+          "icon": "📡",
+          "title": "Internet Starlink (mensualidad)",
+          "channel": "Pago automático mensual",
+          "amount": 45.0
         },
         {
           "date": "2026-11-11",
